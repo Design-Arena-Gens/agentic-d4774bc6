@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --canvas: #f7f1ec;
+  --ink: #0f0d0e;
+  --muted-ink: #342d34;
+  --pop-1: #ff90e8;
+  --pop-2: #7cf8d0;
+  --pop-3: #f9ff6c;
+  --pop-4: #afc2ff;
+  --card: #fff8f0;
+}
+
+@theme inline {
+  --color-background: var(--canvas);
+  --color-foreground: var(--ink);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  margin: 0;
+  text-transform: none;
+}
+
+::selection {
+  background: var(--pop-1);
+  color: var(--ink);
+}
+
+.bg-noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.3' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: 240px;
+}
+
+.grid-background {
+  background-image: linear-gradient(
+      to right,
+      rgba(15, 13, 14, 0.08) 1px,
+      transparent 1px
+    ),
+    linear-gradient(to bottom, rgba(15, 13, 14, 0.08) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.85), transparent 70%);
+}
+
+.shadow-neobrutal {
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.95);
+}
+
+.shadow-neobrutal-sm {
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.85);
+}
+
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 4px solid rgba(16, 14, 16, 0.9);
+  border-radius: 2rem;
+  background: white;
+  padding: 0.6rem 1.4rem;
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.8);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.nav-chip:hover {
+  transform: translateY(-4px);
+  box-shadow: 10px 10px 0 rgba(0, 0, 0, 0.85);
+}
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(12deg);
+  }
+  50% {
+    transform: translate3d(0, -18px, 0) rotate(9deg);
+  }
+}
+
+@keyframes float-fast {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(12px, -24px, 0) rotate(-3deg);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 9s ease-in-out infinite;
+}
+
+.animate-float-fast {
+  animation: float-fast 6s ease-in-out infinite;
+}
